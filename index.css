@@ -1,0 +1,522 @@
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&family=Quicksand:wght@300..700&display=swap');
+
+/* CSS Variables for colors */
+:root {
+    /* Light Theme - Professional & Aesthetic */
+    --primary-bg: #E0F7FA; /* Light Cyan for background */
+    --secondary-bg: #cee6ea; /* Slightly darker Cyan for elements */
+    --accent-color: #00BCD4; /* Teal for buttons/highlights */
+    --text-color: #263238; /* Dark Grey for text */
+    --border-color: #80DEEA; /* Medium Cyan for borders */
+    --button-text-color: #FFFFFF; /* White text on buttons */
+    --link-color: #000707; /* Darker Teal link color */
+    --link-hover-color: #0d33a3; /* Teal link hover color */
+}
+
+/* Dark Theme (Keeping it but user asked not to use, good for future proofing) */
+body.dark-theme {
+    --primary-bg: #263238; /* Dark Grey for background */
+    --secondary-bg: #37474F; /* Slightly lighter Dark Grey for elements */
+    --accent-color: #00BCD4; /* Teal for buttons/highlights */
+    --text-color: #E0F7FA; /* Light Cyan for text */
+    --border-color: #546E7A; /* Greyish Blue for borders */
+    --button-text-color: #FFFFFF; /* White text on buttons */
+    --link-color: #ffffff; /* Medium Cyan link color */
+    --link-hover-color: #263238; /* Slightly darker Cyan link hover color */
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+
+
+/* General Body Styling */
+body {
+    margin: 0;
+    padding: 20px; /* Base padding */
+    font-family: 'Comfortaa', cursive;
+    background-color: var(--primary-bg);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Ensures body takes full viewport height */
+    transition: background-color 0.3s ease, color 0.3s ease;
+    box-sizing: border-box;
+    overflow-x: hidden; /* Prevents horizontal scrollbar */
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    cursor: pointer;
+}
+
+/* Container for main elements */
+.container {
+    background-color: var(--secondary-bg);
+    padding: 30px; /* Base padding */
+    border-radius: 15px;
+    box-shadow: 0 8px 16px rgba(38, 50, 56, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Base gap */
+    width: 90%; /* Use percentage for width */
+    max-width: 500px; /* Maximum width for larger screens */
+    min-width: 280px; /* Minimum width to prevent content from becoming too small */
+    box-sizing: border-box;
+}
+
+h1 {
+    text-align: center;
+    font-size: 2.5rem; /* Use rem for scalable font size */
+    margin-bottom: 20px; /* Space below heading */
+}
+
+/* Input field styling */
+#input-el {
+    width: 100%;
+    padding: 12px 15px; /* Base padding */
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 1rem; /* Base font size */
+    background-color: var(--primary-bg);
+    color: var(--text-color);
+    box-sizing: border-box;
+    transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+    box-shadow: 0 0 8px rgba(0, 188, 212, 0.3);
+}
+
+input{
+    color: black;
+    font-weight: bold;
+}
+
+#input-el::placeholder {
+    color: var(--text-color);
+    opacity: 0.7;
+}
+
+#input-el:focus {
+    outline: none;
+    border: 2px solid var(--accent-color);
+    box-shadow: 0 0 8px rgba(0, 188, 212, 0.6);
+}
+
+/* Button styling */
+button {
+    background-color: var(--accent-color);
+    color: var(--button-text-color);
+    padding: 12px 20px; /* Base padding */
+    border: none;
+    border-radius: 8px;
+    font-family: 'Comfortaa', cursive;
+    font-size: 1rem; /* Base font size */
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(38, 50, 56, 0.1);
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease, filter 0.3s ease;
+    width: 100%;
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+}
+
+button:hover {
+    background-color: var(--link-hover-color);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(38, 50, 56, 0.15);
+}
+
+button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(38, 50, 56, 0.1);
+}
+
+/* Ripple effect for button animation */
+button:after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    opacity: 0;
+    transform: scale(1) translate(-50%, -50%);
+    transition: transform 0.5s, opacity 0.5s;
+}
+
+button:focus:not(:active):after {
+    animation: ripple 1s ease-out;
+}
+
+@keyframes ripple {
+    from {
+        transform: scale(0) translate(-50%, -50%);
+        opacity: 1;
+    }
+    to {
+        transform: scale(20) translate(-50%, -50%);
+        opacity: 0;
+    }
+}
+
+/* Specific styling for delete button */
+#delete-btn {
+    background-color: #E57373;
+    color: white;
+}
+
+#delete-btn:hover {
+    background-color: #EF5350;
+}
+
+/* Unordered list styling */
+#ul-el {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px; /* Base margin */
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* Base gap */
+}
+
+#ul-el li {
+    background-color: rgba(178, 235, 242, 0.5);
+    padding: 10px 15px; /* Base padding */
+    border-radius: 8px;
+    word-wrap: break-word;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 0 8px rgba(0, 188, 212, 0.2);
+}
+
+#ul-el li:hover {
+    box-shadow: 0 0 10px rgba(0, 188, 212, 0.4);
+}
+
+#ul-el li a {
+    color: var(--link-color);
+    text-decoration: none;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.95rem; /* Base font size */
+    transition: color 0.3s ease;
+    font-weight: bold;
+}
+
+#ul-el li a:hover {
+    color: var(--link-hover-color);
+    text-decoration: underline;
+}
+
+/* Theme Toggle Switch Styling */
+.theme-switch-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-bottom: 20px; /* Base margin */
+    gap: 10px; /* Base gap */
+}
+
+.theme-switch {
+    position: relative;
+    display: inline-block;
+    width: 50px; /* Fixed width */
+    height: 28px; /* Fixed height */
+}
+
+.theme-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #80DEEA;
+    transition: .4s;
+    border-radius: 28px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 4px;
+    bottom: 4px;
+    background-color: #FFFFFF;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: var(--accent-color);
+}
+
+input:focus + .slider {
+    box-shadow: 0 0 1px var(--accent-color);
+}
+
+input:checked + .slider:before {
+    transform: translateX(22px);
+}
+
+.theme-text {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.9rem; /* Base font size */
+    color: var(--text-color);
+    transition: color 0.3s ease;
+}
+
+/* Responsive Design - Media Queries */
+
+/* For smaller screens (e.g., mobile phones, up to 480px) */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 20px;
+        gap: 10px;
+        border-radius: 10px;
+        min-width: unset; /* Remove min-width for very small screens */
+    }
+
+    h1 {
+        font-size: 2rem; /* Adjust heading size */
+        margin-bottom: 15px;
+    }
+
+    #input-el, button {
+        padding: 10px 12px;
+        font-size: 0.9rem; /* Smaller font for inputs and buttons */
+    }
+
+    #ul-el {
+        margin-top: 15px;
+        gap: 8px;
+    }
+
+    #ul-el li {
+        padding: 8px 12px;
+    }
+
+    #ul-el li a {
+        font-size: 0.85rem; /* Smaller font for list items */
+    }
+
+    .theme-switch-wrapper {
+        margin-bottom: 15px;
+        gap: 8px;
+    }
+
+    .theme-switch {
+        width: 45px; /* Slightly smaller switch */
+        height: 25px;
+    }
+
+    .slider:before {
+        height: 18px;
+        width: 18px;
+        left: 3px;
+        bottom: 3.5px; /* Adjust for centering */
+    }
+
+    input{
+        font-size: 3rem;
+    }
+
+    input:checked + .slider:before {
+        transform: translateX(19px); /* Adjust for smaller switch */
+    }
+
+    .theme-text {
+        font-size: 0.8rem;
+    }
+}
+
+/* For medium screens (e.g., tablets, 481px to 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+
+    .container {
+        padding: 25px;
+        gap: 12px;
+        width: 85%; /* Slightly wider container */
+    }
+
+    h1 {
+        font-size: 2.2rem;
+        margin-bottom: 18px;
+    }
+
+    #input-el, button {
+        padding: 11px 15px;
+        font-size: 0.95rem;
+    }
+
+    #ul-el {
+        margin-top: 18px;
+        gap: 9px;
+    }
+
+    #ul-el li {
+        padding: 9px 14px;
+    }
+
+    #ul-el li a {
+        font-size: 0.9rem;
+    }
+
+    .theme-switch-wrapper {
+        margin-bottom: 18px;
+        gap: 9px;
+    }
+}
+
+/* For larger screens (e.g., desktops, 769px and above) */
+@media (min-width: 769px) {
+    body {
+        padding: 30px; /* More padding for larger screens */
+    }
+
+    .container {
+        padding: 40px; /* Larger padding for the container */
+        gap: 20px; /* More space between elements */
+        width: 70%; /* Adjust width for desktop */
+        max-width: 600px; /* Can increase max-width for more content */
+    }
+
+    h1 {
+        font-size: 3rem; /* Larger heading */
+        margin-bottom: 25px;
+    }
+
+    #input-el, button {
+        padding: 15px 25px;
+        font-size: 1.1rem; /* Slightly larger text */
+    }
+
+    #ul-el {
+        margin-top: 25px;
+        gap: 12px;
+    }
+
+    #ul-el li {
+        padding: 12px 18px;
+    }
+
+    #ul-el li a {
+        font-size: 1rem;
+    }
+
+    .theme-switch-wrapper {
+        margin-bottom: 25px;
+        gap: 12px;
+    }
+}
+
+
+/* Responsive Design - Media Queries */
+
+/* For smaller screens (e.g., mobile phones, up to 480px) */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 20px;
+        gap: 10px;
+        border-radius: 10px;
+        min-width: unset;
+    }
+
+    h1 {
+        font-size: 3rem;
+        margin-bottom: 30px;
+        word-wrap: wrap;
+    }
+
+    #input-el {
+        padding: 10px 12px;
+        font-size: 0.9rem;
+        margin-bottom: 15px; /* Added margin below input for spacing */
+        margin-top: 15px;
+    }
+
+    button {
+        padding: 10px 12px;
+        font-size: 0.9rem;
+        margin-top: 10px; /* Added margin above buttons */
+        margin-bottom: 10px; /* Added margin below buttons */
+    }
+
+    /* Specific adjustment for the first button (SAVE INPUT BUTTON) */
+    button:first-of-type {
+        margin-bottom: 0; 
+    }
+
+    /* Specific adjustment for the last button (DELETE ALL BUTTON) */
+    button:last-of-type {
+        margin-top: 0; 
+    }
+
+
+    #ul-el {
+        margin-top: 15px;
+        gap: 8px;
+    }
+
+    #ul-el li {
+        padding: 8px 12px;
+    }
+
+    #ul-el li a {
+        font-size: 0.85rem;
+    }
+
+    .theme-switch-wrapper {
+        margin-bottom: 15px;
+        gap: 8px;
+    }
+
+    .theme-switch {
+        width: 45px;
+        height: 25px;
+    }
+
+    .slider:before {
+        height: 18px;
+        width: 18px;
+        left: 3px;
+        bottom: 3.5px;
+    }
+
+    input:checked + .slider:before {
+        transform: translateX(19px);
+    }
+
+    .theme-text {
+        font-size: 0.8rem;
+    }
+}

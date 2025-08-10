@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leads Tracker App</title>
+
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+    <link rel="stylesheet" href="index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <!-- Theme toggle switch -->
+        <div class="theme-switch-wrapper">
+            <label class="theme-switch" for="checkbox">
+                <input type="checkbox" id="checkbox" />
+                <div class="slider round"></div>
+            </label>
+            <em class="theme-text">Dark Mode</em>
+        </div>
+
+        <h1>Leads Tracker</h1>
+        
+        <input type="text" id="input-el" placeholder="https://www.example.com" required>
+        
+        <button id="input-btn">SAVE INPUT</button>
+        <button id="delete-btn">DELETE ALL</button>
+
+        <ul id="ul-el">
+        </ul>
+
+    </div>
+
+    <script type="module" src="index.js"></script>
+</body>
+</html>
